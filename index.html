@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wealth Management — Family Office AI Integrated</title>
+<meta name="description" content="ה-AI שמעביד את הכסף שלכם — בתוך חשבון הבנק שלכם. ניתוח חכם מגובה ביועץ השקעות אנושי." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy-900: #061230;
+    --navy-800: #0A1A3F;
+    --navy-700: #0B2B6B;
+    --navy-600: #133a8a;
+    --gold: #C9A24B;
+    --gold-soft: #E2C783;
+    --gold-tint: #F7EFD9;
+    --ink: #0E1A33;
+    --muted: #5A6478;
+    --line: #E6E9F0;
+    --bg: #FBFCFE;
+    --card: #FFFFFF;
+    --white: #FFFFFF;
+    --radius: 16px;
+    --radius-lg: 22px;
+    --shadow-sm: 0 1px 3px rgba(10,26,63,.06), 0 8px 24px rgba(10,26,63,.05);
+    --shadow-md: 0 10px 30px rgba(10,26,63,.10), 0 4px 10px rgba(10,26,63,.06);
+    --shadow-lg: 0 24px 60px rgba(10,26,63,.18);
+    --maxw: 1180px;
+    --font: 'Heebo', -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum";
+  }
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+  section { padding: 84px 0; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+    padding: 6px 14px; border: 1px solid rgba(201,162,75,.35); border-radius: 999px;
+    background: rgba(201,162,75,.07);
+  }
+  h1,h2,h3 { line-height: 1.15; letter-spacing: -0.01em; }
+  h2.sec-title { font-size: clamp(28px, 4.4vw, 44px); font-weight: 800; color: var(--ink); }
+  .sec-lead { font-size: clamp(17px,2vw,20px); color: var(--muted); max-width: 760px; margin-top: 16px; }
+  .sec-head { margin-bottom: 48px; }
+
+  /* ===== NAV ===== */
+  header.nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(251,252,254,.82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+  }
+  header.nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px rgba(10,26,63,.05); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; }
+  .brand .mark {
+    width: 60px; height: 60px;
+    display: grid; place-items: center;
+    background: none; border: none; box-shadow: none;
+  }
+  .brand .mark svg { width: 22px; height: 22px; }
+  .brand .mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-txt b { font-size: 16px; color: var(--ink); letter-spacing: -.01em; }
+  .brand-txt span { font-size: 10.5px; color: var(--gold); font-weight: 600; letter-spacing: .03em; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    font-size: 15px; font-weight: 500; color: var(--muted); padding: 8px 13px; border-radius: 9px;
+    transition: color .2s, background .2s;
+  }
+  .nav-links a:hover { color: var(--navy-700); background: rgba(11,43,107,.05); }
+  .nav-links a.active { color: var(--navy-700); font-weight: 700; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    font-family: var(--font); font-weight: 700; font-size: 15.5px; cursor: pointer;
+    border: none; border-radius: 12px; padding: 13px 22px; transition: transform .15s, box-shadow .25s, background .25s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    color: var(--navy-900);
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    box-shadow: 0 6px 18px rgba(201,162,75,.35);
+  }
+  .btn-primary:hover { box-shadow: 0 10px 26px rgba(201,162,75,.5); transform: translateY(-1px); }
+  .btn-ghost { color: var(--white); background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.28); }
+  .btn-ghost:hover { background: rgba(255,255,255,.18); }
+  .btn-outline { color: var(--navy-700); background: var(--white); border: 1.5px solid var(--line); }
+  .btn-outline:hover { border-color: var(--navy-700); }
+  .nav-cta { font-size: 14.5px; padding: 11px 18px; }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative; overflow: hidden; color: var(--white);
+    background:
+      radial-gradient(1100px 540px at 85% -10%, rgba(201,162,75,.18), transparent 60%),
+      radial-gradient(900px 500px at 5% 110%, rgba(19,58,138,.55), transparent 55%),
+      linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 55%, #040d24 100%);
+    padding: 118px 0 96px;
+  }
+  .hero::before {
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 54px 54px;
+    -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
+            mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
+  }
+  .blob { position:absolute; border-radius:50%; filter: blur(60px); opacity:.5; animation: float 16s ease-in-out infinite; }
+  .blob.a { width:420px; height:420px; background: rgba(19,58,138,.6); top:-120px; right:-80px; }
+  .blob.b { width:340px; height:340px; background: rgba(201,162,75,.18); bottom:-120px; left:6%; animation-delay:-6s; }
+  @keyframes float { 0%,100%{ transform: translate(0,0); } 50%{ transform: translate(-20px,26px); } }
+  .hero .wrap { position: relative; z-index: 2; max-width: 920px; }
+  .hero-trust {
+    display:inline-flex; align-items:center; gap:9px; font-size:13.5px; font-weight:600;
+    color: var(--gold-soft); background: rgba(201,162,75,.10); border:1px solid rgba(201,162,75,.25);
+    padding:7px 15px; border-radius:999px; margin-bottom:26px;
+  }
+  .hero h1 { font-size: clamp(34px, 6.4vw, 64px); font-weight: 900; letter-spacing: -.02em; }
+  .hero h1 .hl { color: var(--gold-soft); }
+  .hero p.sub { font-size: clamp(17px, 2.3vw, 22px); color: rgba(255,255,255,.82); margin-top: 24px; max-width: 720px; line-height:1.55; }
+  .hero-ctas { display:flex; flex-wrap:wrap; gap:14px; margin-top: 38px; }
+  .hero-ctas .btn { padding: 16px 28px; font-size: 16.5px; }
+  .hero-stats { display:flex; flex-wrap:wrap; gap: 38px; margin-top: 54px; padding-top: 34px; border-top:1px solid rgba(255,255,255,.12); }
+  .hstat b { display:block; font-size: clamp(26px,3.2vw,36px); font-weight:800; color: var(--white); }
+  .hstat span { font-size: 14px; color: rgba(255,255,255,.66); }
+
+  /* ===== CARDS / GRIDS ===== */
+  .grid { display: grid; gap: 22px; }
+  .g2 { grid-template-columns: repeat(2,1fr); }
+  .g3 { grid-template-columns: repeat(3,1fr); }
+  .g4 { grid-template-columns: repeat(4,1fr); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    padding: 28px; box-shadow: var(--shadow-sm); transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(201,162,75,.4); }
+  .ico {
+    width: 50px; height: 50px; border-radius: 14px; display:grid; place-items:center; margin-bottom:18px;
+    background: linear-gradient(140deg, rgba(11,43,107,.10), rgba(201,162,75,.12));
+    color: var(--navy-700);
+  }
+  .ico svg { width: 26px; height: 26px; }
+  .card h3 { font-size: 19px; font-weight: 700; margin-bottom: 9px; color: var(--ink); }
+  .card p { color: var(--muted); font-size: 15.5px; }
+
+  .alt { background: linear-gradient(180deg, #fff, #F4F7FC); }
+
+  /* ===== PROBLEM ===== */
+  .problem-lead { background: var(--card); border:1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 32px; box-shadow: var(--shadow-sm); margin-bottom: 40px; border-right: 4px solid var(--gold); }
+  .problem-lead p { font-size: 18px; color: var(--ink); }
+  .problem-lead p strong { color: var(--navy-700); }
+
+  /* ===== PERSONA ===== */
+  .persona {
+    background: linear-gradient(165deg, var(--navy-800), var(--navy-900));
+    color:#fff; border:none; position:relative; overflow:hidden;
+  }
+  .persona::after { content:""; position:absolute; top:-40px; left:-40px; width:160px; height:160px; border-radius:50%; background: rgba(201,162,75,.12); filter: blur(20px); }
+  .persona .ico { background: rgba(201,162,75,.16); color: var(--gold-soft); }
+  .persona h3 { color:#fff; font-size:21px; }
+  .persona .en { color: var(--gold-soft); font-size:13px; font-weight:700; letter-spacing:.04em; display:block; margin-bottom:14px; }
+  .persona p { color: rgba(255,255,255,.8); }
+  .persona ul { list-style:none; margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  .persona li { display:flex; gap:10px; align-items:flex-start; font-size:15px; color: rgba(255,255,255,.9); }
+  .persona li svg { flex:none; width:18px; height:18px; color: var(--gold-soft); margin-top:3px; }
+  .persona-profile {
+    margin-top: 32px; background: var(--gold-tint); border:1px solid rgba(201,162,75,.3);
+    border-radius: var(--radius); padding: 22px 26px; display:flex; flex-wrap:wrap; gap:26px; align-items:center; justify-content:center; text-align:center;
+  }
+  .pp-item b { display:block; font-size:22px; font-weight:800; color: var(--navy-700); }
+  .pp-item span { font-size:14px; color: var(--muted); }
+  .pp-div { width:1px; align-self:stretch; background: rgba(201,162,75,.4); }
+
+  /* ===== HOW STEPS ===== */
+  .steps { display:grid; grid-template-columns: repeat(4,1fr); gap: 18px; position:relative; }
+  .step { background: var(--card); border:1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 22px; box-shadow: var(--shadow-sm); position:relative; transition: transform .25s, box-shadow .25s; }
+  .step:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .step .num {
+    position:absolute; top:-16px; right:22px; width:36px; height:36px; border-radius:10px;
+    background: linear-gradient(135deg, var(--navy-700), var(--navy-800)); color:#fff;
+    display:grid; place-items:center; font-weight:800; font-size:16px; box-shadow: var(--shadow-sm);
+  }
+  .step .ico { margin-top: 10px; }
+  .step h3 { font-size:17px; margin-bottom:8px; }
+  .step p { font-size:14.5px; color: var(--muted); }
+
+  /* ===== DEMO ===== */
+  .demo { background: linear-gradient(180deg, #061230, #0A1A3F 60%, #08163a); color:#fff; position:relative; overflow:hidden; }
+  .demo::before {
+    content:""; position:absolute; inset:0;
+    background: radial-gradient(700px 400px at 80% 0%, rgba(201,162,75,.14), transparent 60%);
+  }
+  .demo .wrap { position:relative; z-index:2; }
+  .demo .sec-title { color:#fff; }
+  .demo .sec-lead { color: rgba(255,255,255,.74); }
+  .demo .eyebrow { color: var(--gold-soft); border-color: rgba(201,162,75,.4); }
+  .demo-layout { display:grid; grid-template-columns: 1fr 360px; gap: 50px; align-items:center; }
+  .demo-controls h3 { font-size: 24px; font-weight:800; margin-bottom: 8px; }
+  .demo-controls p.di { color: rgba(255,255,255,.72); margin-bottom: 26px; font-size:16px; }
+  .scenario-tabs { display:flex; flex-direction:column; gap:12px; }
+  .stab {
+    text-align:right; cursor:pointer; font-family:var(--font);
+    background: rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
+    border-radius: var(--radius); padding: 16px 18px; color:#fff; transition: all .22s; display:flex; gap:14px; align-items:center;
+  }
+  .stab:hover { background: rgba(255,255,255,.1); border-color: rgba(201,162,75,.4); }
+  .stab.active { background: rgba(201,162,75,.14); border-color: var(--gold); box-shadow: 0 8px 24px rgba(201,162,75,.15); }
+  .stab .sico { flex:none; width:42px; height:42px; border-radius:12px; background: rgba(255,255,255,.08); display:grid; place-items:center; color: var(--gold-soft); }
+  .stab.active .sico { background: rgba(201,162,75,.22); }
+  .stab .sico svg { width:22px; height:22px; }
+  .stab b { display:block; font-size:16px; }
+  .stab span { font-size:13.5px; color: rgba(255,255,255,.66); }
+
+  /* phone */
+  .phone-stage { display:flex; justify-content:center; }
+  .phone {
+    width: 320px; height: 650px; background: #0c1024; border-radius: 44px;
+    padding: 13px; box-shadow: 0 40px 90px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.06);
+    position: relative; border: 1px solid rgba(255,255,255,.08);
+  }
+  .phone .notch { position:absolute; top:13px; left:50%; transform:translateX(-50%); width:130px; height:26px; background:#0c1024; border-radius:0 0 16px 16px; z-index:6; }
+  .phone .notch::after { content:""; position:absolute; top:9px; left:50%; transform:translateX(-50%); width:46px; height:5px; border-radius:5px; background:#23263a; }
+  .screen {
+    width:100%; height:100%; border-radius: 33px; overflow:hidden; position:relative;
+    background: linear-gradient(180deg, var(--navy-700), var(--navy-800) 55%, #07153a);
+    display:flex; flex-direction:column;
+  }
+  .app-status { display:flex; justify-content:space-between; align-items:center; padding: 16px 22px 6px; font-size:12.5px; color:rgba(255,255,255,.85); font-weight:600; }
+  .app-status .dots { display:flex; gap:5px; align-items:center; }
+  .app-status .dots svg { width:15px; height:15px; opacity:.85; }
+  .app-top { padding: 8px 22px 16px; }
+  .app-top .greet { font-size:13px; color: rgba(255,255,255,.6); }
+  .app-top .name { font-size:20px; font-weight:800; color:#fff; }
+  .balance-card {
+    margin: 4px 18px 0; background: rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+    border-radius:18px; padding:16px 18px;
+  }
+  .balance-card .lbl { font-size:12px; color: rgba(255,255,255,.6); }
+  .balance-card .amt { font-size:26px; font-weight:800; color:#fff; margin-top:2px; }
+  .balance-card .amt small { font-size:15px; font-weight:600; opacity:.7; }
+  .app-body { flex:1; overflow-y:auto; overflow-x:hidden; padding: 14px 18px; position:relative; -webkit-overflow-scrolling:touch; }
+  .app-body::-webkit-scrollbar { width:0; background:transparent; }
+
+  /* notification */
+  .notif {
+    background: #fff; color: var(--ink); border-radius:18px; padding:16px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.4); position:relative; overflow:hidden;
+  }
+  .notif::before { content:""; position:absolute; top:0; right:0; width:5px; height:100%; background: linear-gradient(var(--gold), var(--gold-soft)); }
+  .notif-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .notif-head .ai-badge { width:34px; height:34px; border-radius:10px; background: linear-gradient(135deg, var(--navy-700), var(--navy-800)); display:grid; place-items:center; flex:none; }
+  .notif-head .ai-badge svg { width:18px; height:18px; color: var(--gold-soft); }
+  .notif-head b { font-size:14px; }
+  .notif-head span { font-size:11px; color: var(--muted); display:block; }
+  .notif p { font-size:13.5px; line-height:1.55; color:#374055; }
+  .notif p strong { color: var(--navy-700); }
+  .notif .alloc { display:flex; gap:8px; margin:12px 0; }
+  .alloc-pill { flex:1; background: var(--gold-tint); border:1px solid rgba(201,162,75,.3); border-radius:12px; padding:9px 8px; text-align:center; }
+  .alloc-pill b { display:block; font-size:15px; color: var(--navy-700); font-weight:800; }
+  .alloc-pill span { font-size:10.5px; color: var(--muted); }
+  .notif-actions { display:flex; gap:8px; margin-top:6px; }
+  .nbtn { flex:1; font-family:var(--font); font-weight:700; font-size:13.5px; border:none; border-radius:11px; padding:11px; cursor:pointer; transition: all .2s; }
+  .nbtn.accept { color:#fff; background: linear-gradient(135deg,#1aa251,#0f8a43); }
+  .nbtn.accept:hover { filter:brightness(1.08); }
+  .nbtn.advisor { color: var(--navy-700); background: #EEF2FB; }
+  .nbtn.advisor:hover { background:#E1E9F8; }
+  .nbtn.accept[disabled] { cursor: default; filter: grayscale(.2); }
+  /* advisor scheduling picker */
+  .sched { background:#fff; border-radius:18px; padding:16px; box-shadow: var(--shadow-sm); }
+  .sched-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sched-head .ai-badge { width:34px; height:34px; border-radius:10px; background: linear-gradient(140deg,#133a8a,#0B2B6B); display:grid; place-items:center; flex:none; }
+  .sched-head .ai-badge svg { width:20px; height:20px; }
+  .sched-head b { font-size:14px; color: var(--navy-700); display:block; }
+  .sched-head span { font-size:11px; color: var(--muted); }
+  .sched-label { font-size:11.5px; font-weight:700; color: var(--muted); margin:12px 2px 7px; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; }
+  .sched-foot { position: sticky; bottom: -16px; margin: 16px -16px -16px; padding: 12px 16px; background: #fff; border-top: 1px solid #EEF1F7; border-radius: 0 0 18px 18px; }
+  .chips.dates { flex-wrap:nowrap; }
+  .chips.dates .chip { flex:1; min-width:0; padding:8px 4px; }
+  .chips.dates .chip b { font-size:12px; }
+  .chip { font-family:var(--font); cursor:pointer; border:1.5px solid #E3E8F2; background:#F7F9FD; border-radius:11px; padding:9px 11px; text-align:center; color: var(--navy-700); transition: all .18s; line-height:1.2; }
+  .chip b { display:block; font-size:13px; font-weight:800; }
+  .chip span { font-size:10px; color: var(--muted); }
+  .chip.time { font-size:13.5px; font-weight:700; padding:10px 14px; }
+  .chip:hover { border-color: var(--gold); }
+  .chip.sel { border-color: var(--gold); background: var(--gold-tint); box-shadow:0 0 0 2px rgba(201,162,75,.18); }
+  .chip.sel span { color: var(--navy-700); }
+  .success-state { text-align:center; padding: 30px 10px; }
+  .success-state .check { width:64px; height:64px; border-radius:50%; background: linear-gradient(135deg,#1aa251,#0f8a43); display:grid; place-items:center; margin:0 auto 16px; box-shadow:0 10px 26px rgba(15,138,67,.4); animation: pop .4s ease; }
+  .success-state .check svg { width:34px; height:34px; color:#fff; }
+  @keyframes pop { 0%{ transform:scale(.5); opacity:0; } 60%{ transform:scale(1.12);} 100%{ transform:scale(1); opacity:1; } }
+  .success-state b { font-size:18px; color:#fff; display:block; }
+  .success-state span { font-size:13.5px; color: rgba(255,255,255,.7); }
+
+  /* analysis scenario (donut) */
+  .analysis { color:#fff; }
+  .analysis h4 { font-size:15px; margin-bottom:16px; color: rgba(255,255,255,.9); }
+  .donut-wrap { display:flex; align-items:center; gap:18px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:18px; }
+  .donut { width:104px; height:104px; flex:none; }
+  .legend { display:flex; flex-direction:column; gap:12px; }
+  .legend div { display:flex; align-items:center; gap:9px; font-size:13px; color: rgba(255,255,255,.85); }
+  .legend .sw { width:12px; height:12px; border-radius:4px; }
+  .legend b { color:#fff; }
+  .bars { margin-top:14px; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:18px; }
+  .bars .row { margin-bottom:14px; }
+  .bars .row:last-child { margin-bottom:0; }
+  .bars .row .t { display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:6px; color: rgba(255,255,255,.8); }
+  .bars .bar { height:9px; border-radius:6px; background: rgba(255,255,255,.12); overflow:hidden; }
+  .bars .bar i { display:block; height:100%; border-radius:6px; }
+
+  .anim-in { will-change: transform, opacity; }
+
+  /* ===== COMPARISON TABLE ===== */
+  .ctable { background: var(--card); border:1px solid var(--line); border-radius: var(--radius-lg); overflow:hidden; box-shadow: var(--shadow-sm); }
+  .ctable table { width:100%; border-collapse: collapse; }
+  .ctable th, .ctable td { padding: 18px 20px; text-align:right; font-size:15.5px; border-bottom:1px solid var(--line); vertical-align: top; }
+  .ctable thead th { background: var(--navy-800); color:#fff; font-weight:700; font-size:15px; border-bottom:none; }
+  .ctable thead th.ours { background: linear-gradient(135deg, var(--navy-700), var(--navy-600)); position:relative; }
+  .ctable thead th.ours::after { content:"★"; color: var(--gold-soft); margin-right:6px; }
+  .ctable tbody tr:last-child td { border-bottom:none; }
+  .ctable td.feat { font-weight:700; color: var(--ink); background:#FAFBFE; }
+  .ctable td.ours-col { background: rgba(201,162,75,.06); font-weight:600; color: var(--navy-700); }
+  .ctable td .yes { color:#0f8a43; font-weight:700; }
+  .ctable td .no { color:#c2415a; font-weight:600; }
+  .ctable .ci { display:inline-flex; align-items:center; gap:7px; }
+  .ctable .ci svg { width:18px; height:18px; flex:none; }
+
+  /* ===== REGULATION ===== */
+  .reg-card { border-top: 4px solid var(--navy-700); }
+  .reg-card .tag { display:inline-block; font-size:12px; font-weight:700; color: var(--gold); background: var(--gold-tint); padding:4px 11px; border-radius:999px; margin-bottom:14px; }
+  .reg-card .hl-box { margin-top:14px; background:#F4F7FC; border-radius:12px; padding:12px 14px; font-size:14px; color: var(--navy-700); font-weight:600; }
+
+  /* ===== REVENUE ===== */
+  .rev .ico { background: linear-gradient(140deg, rgba(201,162,75,.18), rgba(201,162,75,.08)); color: var(--gold); }
+  .rev-note {
+    margin-top: 34px; background: linear-gradient(160deg, var(--navy-800), var(--navy-900)); color:#fff;
+    border-radius: var(--radius-lg); padding: 30px 34px; display:flex; gap:22px; align-items:flex-start; box-shadow: var(--shadow-md);
+  }
+  .rev-note .ico { background: rgba(201,162,75,.18); color: var(--gold-soft); flex:none; margin:0; }
+  .rev-note h3 { color:#fff; font-size:19px; margin-bottom:6px; }
+  .rev-note p { color: rgba(255,255,255,.82); font-size:15.5px; }
+  .rev-note .en { color: var(--gold-soft); font-weight:700; }
+
+  /* ===== FINAL CTA ===== */
+  .final {
+    text-align:center; color:#fff; position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 380px at 50% -10%, rgba(201,162,75,.22), transparent 60%),
+      linear-gradient(160deg, var(--navy-700), var(--navy-900));
+    border-radius: 28px; padding: 70px 30px; margin: 10px 0;
+  }
+  .final h2 { font-size: clamp(28px,4.6vw,46px); font-weight:900; color:#fff; max-width:760px; margin:0 auto; }
+  .final p { color: rgba(255,255,255,.82); font-size:18px; margin:18px auto 32px; max-width:620px; }
+  .final .btn { padding:17px 34px; font-size:18px; }
+  .final .micro { margin-top:18px; font-size:13.5px; color: rgba(255,255,255,.6); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--navy-900); color: rgba(255,255,255,.7); padding: 48px 0 36px; }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; align-items:center; }
+  footer .brand b { color:#fff; }
+  footer .brand-txt span { color: var(--gold-soft); }
+  footer .fnote { font-size:13.5px; max-width:480px; line-height:1.6; }
+  footer .fnote b { color: rgba(255,255,255,.9); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px) {
+    .demo-layout { grid-template-columns: 1fr; gap: 40px; }
+    .demo-controls { order:1; }
+    .phone-stage { order:2; }
+    .g4 { grid-template-columns: repeat(2,1fr); }
+    .steps { grid-template-columns: repeat(2,1fr); row-gap: 34px; }
+  }
+  @media (max-width: 760px) {
+    .nav-links { display:none; }
+    .nav-links.open {
+      display:flex; flex-direction:column; align-items:stretch; position:absolute; top:72px; right:0; left:0;
+      background:#fff; border-bottom:1px solid var(--line); padding:14px 22px; gap:4px; box-shadow: var(--shadow-md);
+    }
+    .nav-links.open a { padding:12px 10px; }
+    .nav-toggle { display:block; }
+    .nav-cta.desk { display:none; }
+    .g2,.g3,.g4 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .hero { padding: 80px 0 70px; }
+    .hero-stats { gap:24px; }
+    .ctable { overflow-x:auto; }
+    .ctable table { min-width: 560px; }
+    .rev-note { flex-direction:column; }
+    .pp-div { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .blob { animation: none; }
+    .anim-in { opacity:1 !important; transform:none !important; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="topnav">
+  <div class="wrap nav-inner">
+    <a href="#hero" class="brand">
+      <span class="mark" aria-hidden="true">
+        <img src="logo.png" alt="" />
+      </span>
+      <span class="brand-txt"><b>Wealth Management</b><span>Family Office AI Integrated</span></span>
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="ניווט ראשי">
+      <a href="#problem">הבעיה</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#demo">דמו</a>
+      <a href="#advantage">יתרון</a>
+      <a href="#regulation">רגולציה</a>
+      <a href="#revenue">מודל הכנסות</a>
+      <a href="#final" class="btn btn-primary nav-cta">התחילו להרוויח מהכסף שלכם</a>
+    </nav>
+    <a href="#final" class="btn btn-primary nav-cta desk" style="display:none">התחילו</a>
+    <button class="nav-toggle" id="navtoggle" aria-label="תפריט" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#0B2B6B" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <span class="blob a" aria-hidden="true"></span>
+  <span class="blob b" aria-hidden="true"></span>
+  <div class="wrap">
+    <span class="hero-trust">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="#E2C783" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#E2C783" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      מגובה במוסד פיננסי מפוקח
+    </span>
+    <h1>ניהול הון הוא כבר <span class="hl">לא רק לעשירים.</span></h1>
+    <p class="sub">הכירו את ה-AI שיעביד את הכסף שלכם בשבילכם — בשפה שלכם, ובתוך חשבון הבנק שלכם. ניתוח AI חכם מגובה ביועץ השקעות אנושי, לגמרי בחינם.</p>
+    <div class="hero-ctas">
+      <a href="#final" class="btn btn-primary">התחילו להרוויח מהכסף שלכם</a>
+      <a href="#demo" class="btn btn-ghost">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M8 5v14l11-7-11-7z" fill="#fff"/></svg>
+        צפו בדמו
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b class="tnum">100,000 ₪+</b><span>הון נזיל "תקוע" בעו"ש מנוצל</span></div>
+      <div class="hstat"><b class="tnum">5 דק׳</b><span>ייעוץ אנושי — במקום 60</span></div>
+      <div class="hstat"><b>0 ₪</b><span>עלות ללקוח</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM ===== -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">הבעיה</span>
+      <h2 class="sec-title">כשל שוק: הון תקוע ולא יעיל</h2>
+      <p class="sec-lead">מעמד הביניים ומעלה צוברים נזילות גבוהה בעו"ש ובפיקדונות פשוטים — לא מחוסר אמצעים, אלא מחוסר זמן, אוריינות פיננסית ונגישות לניהול הון.</p>
+    </div>
+    <div class="problem-lead anim-in">
+      <p>מודל הבנק הנוכחי הוא ריאקטיבי וגנרי — הוא מגיב בדיעבד ובשפה אחידה. כתוצאה מכך, בדיוק הלקוחות עם פוטנציאל הצמיחה הגבוה ביותר <strong>נופלים בין הכיסאות</strong>: הכסף שלהם יושב, מאבד ערך, ואף אחד לא יוזם בשבילם.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-5 4 3 7-8" stroke="#0B2B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 8h4v4" stroke="#0B2B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>שחיקת נזילות</h3>
+        <p>בסביבה אינפלציונית, כסף שיושב בעו"ש מאבד מערכו הריאלי מדי חודש.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="#0B2B6B" stroke-width="1.7"/><path d="M10 18.5h4" stroke="#0B2B6B" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <h3>דיגיטציה פיננסית</h3>
+        <p>דור ה-Millennials (בני 20-30) מצפה לשירות פיננסי מלא בתוך האפליקציה — מיידי ופרסונלי.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V7l7-4z" stroke="#0B2B6B" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+        <h3>אוריינות נמוכה</h3>
+        <p>צורך ב"מבוגר אחראי" ואמון גבוה במוסד מוכר — הלקוח מחפש גורם סמכותי שיכוון אותו.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" stroke="#0B2B6B" stroke-width="1.7"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="#0B2B6B" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>קריסת עלות עיבוד המידע</h3>
+        <p>ה-AI הפיל את העלות השולית של ניתוח מידע פיננסי — ניהול הון פרסונלי הפך לבר-קיימא בקנה מידה המוני.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHO IT'S FOR ===== -->
+<section class="alt" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">קהל היעד</span>
+      <h2 class="sec-title">למי זה מיועד</h2>
+      <p class="sec-lead">לא בעלי הון ותיקים — אלא בדיוק מי שנפל עד היום בין הכיסאות: אנשים עם כסף שיושב, בלי הזמן או הביטחון לנהל אותו.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card persona anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="#E2C783" stroke-width="1.7"/><circle cx="16.5" cy="9.5" r="2.6" stroke="#E2C783" stroke-width="1.6"/><path d="M3.5 19c0-3 2.6-5 5.5-5s5.5 2 5.5 5M14.5 18.6c.2-2.4 2-3.6 4-3.6 1.6 0 3 .9 3.6 2.4" stroke="#E2C783" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span class="en">The Affluent Middle Class</span>
+        <h3>המעמד הבינוני המבוסס</h3>
+        <p>זוגות ויחידים שמשתכרים יפה, עם יכולת חיסכון שוטפת — אך חסרי פנאי לנהל את הונם בעצמם.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הכנסה גבוהה ויכולת צבירה קבועה</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>אין זמן ואין ידע לניהול אקטיבי</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>הכסף נשאר בעו"ש כברירת מחדל</li>
+        </ul>
+      </div>
+      <div class="card persona anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v6m0 0l-2.5-2.5M12 8l2.5-2.5" stroke="#E2C783" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="9" width="16" height="11" rx="2.5" stroke="#E2C783" stroke-width="1.7"/><circle cx="12" cy="14.5" r="2.2" stroke="#E2C783" stroke-width="1.6"/></svg></span>
+        <span class="en">Windfall Capital · "אירוע נזילות"</span>
+        <h3>הון חד-פעמי</h3>
+        <p>מי שקיבל סכום משמעותי חד-פעמי — ירושה, מכירת נכס, מענק פרישה, פיצויי פיטורין או אקזיט — ופתאום מחזיק הון גדול בעו"ש.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>חרד משחיקת הכסף, זקוק להכוונה מיידית</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ללא תנאי סף של מיליונים</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>רגע ההחלטה הקריטי — ה-AI נמצא שם בדיוק בזמן</li>
+        </ul>
+      </div>
+    </div>
+    <div class="persona-profile anim-in">
+      <div class="pp-item"><b class="tnum">20-40</b><span>טווח הגילאים</span></div>
+      <div class="pp-div"></div>
+      <div class="pp-item"><b class="tnum">100,000 ₪+</b><span>הון נזיל "תקוע" בעו"ש</span></div>
+      <div class="pp-div"></div>
+      <div class="pp-item"><b>"מפחדים מהבורסה"</b><span>מחפשים פתרון קל</span></div>
+      <div class="pp-div"></div>
+      <div class="pp-item"><b>"גב" של מוסד יציב</b><span>אמון במוסד מוכר</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">ה-UVP</span>
+      <h2 class="sec-title">איך זה עובד</h2>
+      <p class="sec-lead"><strong>Hyper-Personalized Proactive Asset Allocation.</strong> ה-AI מנתח את התזרים (עו"ש + כרטיסי אשראי) לצד הנכסים (תיק השקעות, משכנתאות) בזמן אמת, מזהה "אירועי חיים" שמפנים נזילות, ומתרגם נתונים פיננסיים מורכבים ל"שפת העם".</p>
+    </div>
+    <div class="steps">
+      <div class="step anim-in">
+        <span class="num tnum">1</span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 7a3 3 0 100-6 3 3 0 000 6zM15 23a3 3 0 100-6 3 3 0 000 6z" stroke="#0B2B6B" stroke-width="1.6"/><path d="M9 7v3a4 4 0 004 4h0M15 17v-3" stroke="#0B2B6B" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <h3>חיבור אוטומטי</h3>
+        <p>חיבור לתמונה הפיננסית המלאה — תזרים, נכסים והתחייבויות במקום אחד.</p>
+      </div>
+      <div class="step anim-in">
+        <span class="num tnum">2</span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#0B2B6B" stroke-width="1.7"/><path d="M20 20l-3.5-3.5" stroke="#0B2B6B" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <h3>זיהוי בזמן אמת</h3>
+        <p>זיהוי אירוע חיים או צבירת נזילות ברגע שהוא קורה — לא בדיעבד.</p>
+      </div>
+      <div class="step anim-in">
+        <span class="num tnum">3</span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h10M4 19h7" stroke="#0B2B6B" stroke-width="1.8" stroke-linecap="round"/><circle cx="18" cy="16" r="3" stroke="#0B2B6B" stroke-width="1.6"/></svg></span>
+        <h3>תרגום ל"שפת העם"</h3>
+        <p>הנתונים הופכים להמלצה פשוטה ויומיומית — ולטיוטת הקצאת נכסים מוכנה.</p>
+      </div>
+      <div class="step anim-in">
+        <span class="num tnum">4</span>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="#0B2B6B" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#0B2B6B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>אישור חוקי מהיר</h3>
+        <p>אישור מול יועץ השקעות אנושי — מהיר, חוקי, ובלחיצת כפתור.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEMO ===== -->
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center">
+      <span class="eyebrow">הדמו</span>
+      <h2 class="sec-title">ככה זה מרגיש באפליקציה</h2>
+      <p class="sec-lead" style="margin-inline:auto">בחרו תרחיש וצפו איך ה-AI יוזם, מסביר ומציע — בדיוק בתוך אפליקציית הבנק שאתם כבר מכירים.</p>
+    </div>
+    <div class="demo-layout">
+      <div class="demo-controls">
+        <h3>בחרו תרחיש לחיים האמיתיים</h3>
+        <p class="di">לחיצה מציגה התראת AI חיה בתוך הטלפון →</p>
+        <div class="scenario-tabs" role="tablist" aria-label="תרחישי דמו">
+          <button class="stab active" data-sc="1" role="tab" aria-selected="true">
+            <span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7M5 10v9h14v-9M9 19v-5h6v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>תזרים שוטף</b><span>סיום גן פרטי — 3,500 ₪ פנויים בחודש</span></span>
+          </button>
+          <button class="stab" data-sc="2" role="tab" aria-selected="false">
+            <span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2v5m0 0l-2-2m2 2l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="8" width="18" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="14" r="2.4" stroke="currentColor" stroke-width="1.5"/></svg></span>
+            <span><b>הון חד-פעמי</b><span>סכום משמעותי נכנס לחשבון</span></span>
+          </button>
+          <button class="stab" data-sc="3" role="tab" aria-selected="false">
+            <span class="sico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 15v-3M12 15V8M16 15v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span><b>ניתוח תזרים</b><span>עו"ש מול מושקע — תמונת מצב</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" role="img" aria-label="הדמיית אפליקציית בנק עם התראת AI">
+          <span class="notch" aria-hidden="true"></span>
+          <div class="screen">
+            <div class="app-status">
+              <span class="tnum" id="clock">9:41</span>
+              <span class="dots" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M2 17h3v4H2zM7 13h3v8H7zM12 9h3v12h-3zM17 5h3v16h-3z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5a10 10 0 0114 0M8 16a5 5 0 018 0M11 19h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="18" height="10" rx="2" stroke="#fff" stroke-width="1.6"/><rect x="4" y="9" width="13" height="6" rx="1" fill="#fff"/><path d="M22 10v4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="app-top">
+              <div class="greet">ערב טוב,</div>
+              <div class="name" id="appName">יוסי כהן</div>
+            </div>
+            <div class="balance-card">
+              <div class="lbl">יתרת עו"ש זמינה</div>
+              <div class="amt tnum" id="appBalance">142,300 <small>₪</small></div>
+            </div>
+            <div class="app-body" id="appBody"><!-- injected --></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGE ===== -->
+<section id="advantage">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">היתרון התחרותי</span>
+      <h2 class="sec-title">היתרון הבלתי הוגן</h2>
+      <p class="sec-lead"><strong>בלעדיות על הדאטה ואפס חיכוך (Frictionless Ecosystem).</strong> לבנק יש את התמונה הפיננסית המלאה והאמינה ביותר — והלקוח לא פותח חשבון חדש, לא מעביר כסף החוצה ולא ממלא טפסים. ניהול ההון קורה באופן נייטיב, בתוך החשבון הקיים.</p>
+    </div>
+    <div class="ctable anim-in">
+      <table>
+        <thead>
+          <tr>
+            <th>מאפיין</th>
+            <th class="ours">Family Office AI</th>
+            <th>בנקים אחרים (PFM)</th>
+            <th>בתי השקעות / Robo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat">תמונה פיננסית מלאה (תזרים + נכסים)</td>
+            <td class="ours-col"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7f6ee"/><path d="M7 12.5l3.2 3 6-7" stroke="#0f8a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="yes">מלאה ובלעדית</span></span></td>
+            <td><span class="no">חלקית — עבר בלבד</span></td>
+            <td><span class="no">מנותקת מהתזרים</span></td>
+          </tr>
+          <tr>
+            <td class="feat">המלצות פרואקטיביות יזומות</td>
+            <td class="ours-col"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7f6ee"/><path d="M7 12.5l3.2 3 6-7" stroke="#0f8a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="yes">בזמן אמת</span></span></td>
+            <td><span class="no">ריאקטיבי בלבד</span></td>
+            <td><span class="no">דורש יוזמת לקוח</span></td>
+          </tr>
+          <tr>
+            <td class="feat">אפס חיכוך — בתוך החשבון הקיים</td>
+            <td class="ours-col"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7f6ee"/><path d="M7 12.5l3.2 3 6-7" stroke="#0f8a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="yes">נייטיב לחלוטין</span></span></td>
+            <td><span class="yes">חלקי</span></td>
+            <td><span class="no">פתיחת חשבון + העברה</span></td>
+          </tr>
+          <tr>
+            <td class="feat">"גב" של מוסד מפוקח + יועץ אנושי</td>
+            <td class="ours-col"><span class="ci"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#e7f6ee"/><path d="M7 12.5l3.2 3 6-7" stroke="#0f8a43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="yes">מובנה</span></span></td>
+            <td><span class="yes">קיים</span></td>
+            <td><span class="no">דיגיטלי בלבד</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGULATION ===== -->
+<section class="alt" id="regulation">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">תאימות רגולטורית</span>
+      <h2 class="sec-title">עמידה ברגולציה</h2>
+      <p class="sec-lead">חוק הסדרת העיסוק בייעוץ השקעות, תשנ"ה-1995. ה-AI <strong>אינו</strong> בורר מניות (stock picking) — הוא פועל בתוך שלוש מסגרות חוקיות מובהקות.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reg-card anim-in">
+        <span class="tag">מסגרת 1</span>
+        <h3>ניתוב למוצרי מדף</h3>
+        <p>ניתוב למוצרים מוסדיים על בסיס שאלון סיכון דיגיטלי. הבנק פועל כמשווק ומקבל עמלות הפצה — לא כיועץ פרטני.</p>
+        <div class="hl-box">שאלון סיכון דיגיטלי · עמלות הפצה</div>
+      </div>
+      <div class="card reg-card anim-in">
+        <span class="tag">מסגרת 2</span>
+        <h3>מודל היברידי · In-App Lead Generation</h3>
+        <p>ה-AI בונה טיוטת הקצאת נכסים ומפנה בלחיצת כפתור לאישור חוקי מהיר מול יועץ אנושי ב-Zoom.</p>
+        <div class="hl-box">מקצר את הייעוץ מ-60 דק׳ ל-5 דק׳</div>
+      </div>
+      <div class="card reg-card anim-in">
+        <span class="tag">מסגרת 3</span>
+        <h3>שיווק מסלולים מובנים</h3>
+        <p>Model Portfolios שאושרו מראש ע"י חטיבת ההשקעות. הלקוח בוחר ומאשר אקטיבית — שיווק, לא ייעוץ.</p>
+        <div class="hl-box">אישור אקטיבי של הלקוח</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVENUE ===== -->
+<section id="revenue" class="rev">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">מודל עסקי</span>
+      <h2 class="sec-title">מודל הכנסות</h2>
+      <p class="sec-lead">הפיכת נכסים לא יצרניים ל-<strong>AUM מניב עמלות</strong>. השירות חינמי ללקוח (אפס חסמי כניסה, שימוש מקסימלי ו-retention גבוה) — הבנק מרוויח מהסטת עו"ש רדום לנכסים מנוהלים.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l5-6 4 3 7-9" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>עמלות מסחר ודמי משמרת</h3>
+        <p>Brokerage Fees — הכנסה ישירה מניהול תיקי ההשקעות החדשים שנוצרים מהון שהיה רדום.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 8h7a4 4 0 010 8H9m0 0l2.5 2.5M9 16l2.5-2.5" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>עמלות הפצה / Kickback</h3>
+        <p>תגמול מהגופים המוסדיים על ניתוב לקוחות למוצרי המדף שלהם — זרם הכנסה חוזר.</p>
+      </div>
+      <div class="card anim-in">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M21 7v6m0-6h-6m6 0l-7 7-4-4-6 6" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>הגדלת Share of Wallet</h3>
+        <p>SOW — מניעת זליגת כספים לבתי השקעות חיצוניים. הכסף נשאר במערכת ומגדיל את הנתח של הבנק.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section id="final">
+  <div class="wrap">
+    <div class="final">
+      <h2>הכסף שלכם יושב סתם. הגיע הזמן שיעבוד.</h2>
+      <p>ה-AI שמנתח, מתרגם ומציע — מגובה ביועץ אנושי ובמוסד פיננסי מפוקח. בלי טפסים, בלי העברות, בלי תנאי סף. הכל בתוך החשבון שכבר יש לכם.</p>
+      <a href="#hero" class="btn btn-primary">התחילו להרוויח מהכסף שלכם</a>
+      <div class="micro">מגובה במוסד פיננסי מפוקח · ניתוח AI + יועץ השקעות אנושי · 0 ₪ ללקוח</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <a href="#hero" class="brand">
+      <span class="mark" aria-hidden="true">
+        <img src="logo.png" alt="" />
+      </span>
+      <span class="brand-txt"><b>Wealth Management</b><span>Family Office AI Integrated · בנק מסחרי גדול</span></span>
+    </a>
+    <p class="fnote">
+      <b>עבודת שוק ההון · פרויקט אקדמי / קונספט.</b> מסמך זה הוא הדגמת קונספט בלבד ואינו מהווה ייעוץ השקעות או הצעה לרכישת מוצר פיננסי. © 2026.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- nav scrolled state ---- */
+  var nav = document.getElementById('topnav');
+  function onScroll() {
+    if (window.scrollY > 8) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  var toggle = document.getElementById('navtoggle');
+  var links = document.getElementById('navlinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* ---- active nav highlight ---- */
+  var sectionIds = ['problem','how','demo','advantage','regulation','revenue'];
+  var navAnchors = {};
+  links.querySelectorAll('a').forEach(function (a) {
+    var h = a.getAttribute('href');
+    if (h && h.indexOf('#') === 0) navAnchors[h.slice(1)] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var navObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          Object.keys(navAnchors).forEach(function (k) { navAnchors[k].classList.remove('active'); });
+          var a = navAnchors[en.target.id];
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sectionIds.forEach(function (id) { var el = document.getElementById(id); if (el) navObs.observe(el); });
+  }
+
+  /* ---- scroll reveal ---- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.anim-in'));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.style.opacity = '1'; el.style.transform = 'none'; });
+  } else {
+    revealEls.forEach(function (el) {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(26px)';
+      el.style.transition = 'opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1)';
+    });
+    var groups = {};
+    revealEls.forEach(function (el) {
+      var parent = el.parentElement;
+      var key = parent ? (parent.className || 'x') : 'x';
+      if (!groups[parent]) groups[parent] = 0;
+    });
+    var revObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var el = en.target;
+          var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function(c){return c.classList.contains('anim-in');});
+          var idx = siblings.indexOf(el);
+          var delay = idx > -1 ? idx * 55 : 0;
+          setTimeout(function () { el.style.opacity = '1'; el.style.transform = 'none'; }, delay);
+          revObs.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { revObs.observe(el); });
+  }
+
+  /* ---- live clock in phone ---- */
+  function tick() {
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    document.getElementById('clock').textContent = h + ':' + (m < 10 ? '0' + m : m);
+  }
+  tick(); setInterval(tick, 30000);
+
+  /* ---- DEMO scenarios ---- */
+  var appBody = document.getElementById('appBody');
+  var appName = document.getElementById('appName');
+  var appBalance = document.getElementById('appBalance');
+
+  var scenarios = {
+    '1': {
+      name: 'משפחת לוי',
+      balance: '38,400 <small>₪</small>',
+      html: function () {
+        return ''
+        + '<div class="notif">'
+        +   '<div class="notif-head">'
+        +     '<span class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#E2C783" stroke-width="1.6" stroke-linecap="round"/><rect x="7" y="7" width="10" height="10" rx="3" stroke="#E2C783" stroke-width="1.6"/><circle cx="10" cy="11.5" r="1" fill="#E2C783"/><circle cx="14" cy="11.5" r="1" fill="#E2C783"/></svg></span>'
+        +     '<div><b>היועץ החכם שלכם</b><span>זוהה אירוע חיים · עכשיו</span></div>'
+        +   '</div>'
+        +   '<p>הילד סיים גן פרטי? בשעה טובה! שמנו לב שהתפנו לכם <strong>3,500 ₪</strong> בכל חודש. במקום שהכסף ישכב בעו"ש ויפסיד ערך, ה-AI שלנו בנה לכם תוכנית חכמה:</p>'
+        +   '<div class="alloc">'
+        +     '<div class="alloc-pill"><b class="tnum">1,500 ₪</b><span>הקטנת המשכנתא · חיסכון בריבית</span></div>'
+        +     '<div class="alloc-pill"><b class="tnum">2,000 ₪</b><span>השקעה מניבה · טווח ארוך</span></div>'
+        +   '</div>'
+        +   '<div class="notif-actions">'
+        +     '<button class="nbtn accept" data-accept>אישור התוכנית</button>'
+        +     '<button class="nbtn advisor" data-advisor>דברו עם יועץ</button>'
+        +   '</div>'
+        + '</div>';
+      }
+    },
+    '2': {
+      name: 'יוסי כהן',
+      balance: '612,800 <small>₪</small>',
+      html: function () {
+        return ''
+        + '<div class="notif">'
+        +   '<div class="notif-head">'
+        +     '<span class="ai-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3" stroke="#E2C783" stroke-width="1.6" stroke-linecap="round"/><rect x="7" y="7" width="10" height="10" rx="3" stroke="#E2C783" stroke-width="1.6"/><circle cx="10" cy="11.5" r="1" fill="#E2C783"/><circle cx="14" cy="11.5" r="1" fill="#E2C783"/></svg></span>'
+        +     '<div><b>היועץ החכם שלכם</b><span>זוהתה כניסת הון · עכשיו</span></div>'
+        +   '</div>'
+        +   '<p>היי יוסי, זיהינו <strong>סכום כסף משמעותי</strong> שנכנס לחשבון. חבל לתת לו לעמוד סתם בעו"ש. ה-AI שלנו חילק את הסכום בצורה אופטימלית:</p>'
+        +   '<div class="alloc">'
+        +     '<div class="alloc-pill"><b class="tnum">50,000 ₪</b><span>זמין בעו"ש · גיבוי וחירום</span></div>'
+        +     '<div class="alloc-pill"><b>היתרה</b><span>מסלולי השקעה יציבים · לפי פרופיל הסיכון</span></div>'
+        +   '</div>'
+        +   '<p style="font-size:12.5px;color:#5A6478">לחץ כאן כדי להתחיל להרוויח מהכסף שלך.</p>'
+        +   '<div class="notif-actions">'
+        +     '<button class="nbtn accept" data-accept>אישור התוכנית</button>'
+        +     '<button class="nbtn advisor" data-advisor>דברו עם יועץ</button>'
+        +   '</div>'
+        + '</div>';
+      }
+    },
+    '3': {
+      name: 'דנה ישראלי',
+      balance: '224,500 <small>₪</small>',
+      html: function () {
+        return ''
+        + '<div class="analysis">'
+        +   '<h4>תמונת המצב הפיננסית שלך</h4>'
+        +   '<div class="donut-wrap">'
+        +     '<svg class="donut" viewBox="0 0 36 36" aria-label="עו״ש מול מושקע">'
+        +       '<circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="4"/>'
+        +       '<circle cx="18" cy="18" r="15.9" fill="none" stroke="#C9A24B" stroke-width="4" stroke-dasharray="62 100" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 18 18)"/>'
+        +       '<text x="18" y="17.5" text-anchor="middle" font-size="6" fill="#fff" font-weight="700">62%</text>'
+        +       '<text x="18" y="23" text-anchor="middle" font-size="3" fill="rgba(255,255,255,.6)">מושקע</text>'
+        +     '</svg>'
+        +     '<div class="legend">'
+        +       '<div><span class="sw" style="background:#C9A24B"></span>מושקע · <b class="tnum">139,200 ₪</b></div>'
+        +       '<div><span class="sw" style="background:rgba(255,255,255,.3)"></span>עו"ש רדום · <b class="tnum">85,300 ₪</b></div>'
+        +     '</div>'
+        +   '</div>'
+        +   '<div class="bars">'
+        +     '<div class="row"><div class="t"><span>פוטנציאל תשואה מנוצל</span><span class="tnum">62%</span></div><div class="bar"><i style="width:62%;background:linear-gradient(90deg,#E2C783,#C9A24B)"></i></div></div>'
+        +     '<div class="row"><div class="t"><span>הון רדום שניתן להפעיל</span><span class="tnum">38%</span></div><div class="bar"><i style="width:38%;background:linear-gradient(90deg,#3b6fd4,#133a8a)"></i></div></div>'
+        +   '</div>'
+        +   '<button class="nbtn accept" style="width:100%;margin-top:14px" data-advisor>בנה לי תוכנית הפעלה</button>'
+        + '</div>';
+      }
+    }
+  };
+
+  function setSuccess() {
+    appBody.innerHTML = ''
+      + '<div class="success-state">'
+      +   '<div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
+      +   '<b>התוכנית אושרה ✓</b>'
+      +   '<span>הכסף שלך יוצא לעבוד. נעדכן אותך בכל צעד.</span>'
+      + '</div>';
+  }
+  var ZOOM_ICON = '<svg viewBox="0 0 24 24" fill="none"><path d="M15 10l5-3v10l-5-3v-4zM3 7h11a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V8a1 1 0 011-1z" stroke="#E2C783" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+  /* Step 1: let the customer pick a day + time for the advisor Zoom call */
+  function setAdvisor() {
+    var dayNames = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+    var months = ['ינו׳','פבר׳','מרץ','אפר׳','מאי','יוני','יולי','אוג׳','ספט׳','אוק׳','נוב׳','דצמ׳'];
+    var base = new Date();
+    var dateHtml = '';
+    for (var i = 0; i < 4; i++) {
+      var d = new Date(base.getTime() + i * 86400000);
+      var label = i === 0 ? 'היום' : (i === 1 ? 'מחר' : 'יום ' + dayNames[d.getDay()]);
+      var sub = d.getDate() + ' ' + months[d.getMonth()];
+      dateHtml += '<button class="chip" data-date="' + label + ', ' + sub + '"><b>' + label + '</b><span>' + sub + '</span></button>';
+    }
+    var times = ['09:00', '11:30', '14:00', '16:30', '18:00', '20:00'];
+    var timeHtml = '';
+    times.forEach(function (t) { timeHtml += '<button class="chip time" data-time="' + t + '">' + t + '</button>'; });
+
+    appBody.innerHTML = ''
+      + '<div class="sched">'
+      +   '<div class="sched-head">'
+      +     '<span class="ai-badge" aria-hidden="true">' + ZOOM_ICON + '</span>'
+      +     '<div><b>קביעת שיחה עם יועץ</b><span>בחרו יום ושעה שנוחים לכם — השיחה בזום</span></div>'
+      +   '</div>'
+      +   '<div class="sched-label">בחרו יום</div>'
+      +   '<div class="chips dates" id="dateChips">' + dateHtml + '</div>'
+      +   '<div class="sched-label">בחרו שעה</div>'
+      +   '<div class="chips" id="timeChips">' + timeHtml + '</div>'
+      +   '<div class="sched-foot"><button class="nbtn accept" id="schedConfirm" style="width:100%" disabled>אישור המועד</button></div>'
+      + '</div>';
+
+    revealCard();
+
+    var selDate = null, selTime = null;
+    var confirmBtn = appBody.querySelector('#schedConfirm');
+    function refresh() { confirmBtn.disabled = !(selDate && selTime); }
+    function bindGroup(containerId, attr, onPick) {
+      var btns = appBody.querySelectorAll('#' + containerId + ' .chip');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          Array.prototype.forEach.call(btns, function (x) { x.classList.remove('sel'); });
+          b.classList.add('sel');
+          onPick(b.getAttribute(attr));
+          refresh();
+        });
+      });
+    }
+    bindGroup('dateChips', 'data-date', function (v) { selDate = v; });
+    bindGroup('timeChips', 'data-time', function (v) { selTime = v; });
+    confirmBtn.addEventListener('click', function () {
+      if (selDate && selTime) setAdvisorConfirmed(selDate, selTime);
+    });
+  }
+
+  /* Step 2: confirmation with the chosen date + time */
+  function setAdvisorConfirmed(dateLabel, time) {
+    appBody.innerHTML = ''
+      + '<div class="success-state">'
+      +   '<div class="check" aria-hidden="true" style="background:linear-gradient(135deg,#133a8a,#0B2B6B)">' + ZOOM_ICON + '</div>'
+      +   '<b>נקבעה שיחת Zoom ✓</b>'
+      +   '<span>נשלח אליכם לינק לשיחה ל' + dateLabel + ' בשעה ' + time + '. יועץ השקעות אנושי יאשר את התוכנית — תוך 5 דקות בלבד.</span>'
+      + '</div>';
+  }
+
+  function revealCard() {
+    var card = appBody.firstElementChild;
+    if (card && !reduceMotion) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(18px)';
+      card.style.transition = 'opacity .4s ease, transform .4s ease';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { card.style.opacity = '1'; card.style.transform = 'none'; });
+      });
+    }
+  }
+
+  function renderScenario(id, animate) {
+    var sc = scenarios[id];
+    if (!sc) return;
+    appName.textContent = sc.name;
+    appBalance.innerHTML = sc.balance;
+    appBody.innerHTML = sc.html();
+    var card = appBody.firstElementChild;
+    if (card && animate && !reduceMotion) {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(18px)';
+      card.style.transition = 'opacity .45s ease, transform .45s ease';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { card.style.opacity = '1'; card.style.transform = 'none'; });
+      });
+    }
+    var accept = appBody.querySelector('[data-accept]');
+    var advisor = appBody.querySelector('[data-advisor]');
+    if (accept) accept.addEventListener('click', setSuccess);
+    if (advisor) advisor.addEventListener('click', setAdvisor);
+  }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.stab'));
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+      t.classList.add('active'); t.setAttribute('aria-selected','true');
+      renderScenario(t.getAttribute('data-sc'), true);
+    });
+  });
+
+  renderScenario('1', false);
+})();
+</script>
+</body>
+</html>
